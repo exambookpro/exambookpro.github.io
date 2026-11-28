@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bihar Board Class 10 Science PYQ Sets | ExamBook Pro</title>
+<meta name="description" content="Bihar Board Class 10 Science previous year question paper practice sets with Hindi and English questions.">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f7fb;color:#172033;font-family:Arial,sans-serif}.top{background:#fff;border-bottom:1px solid #e2e8f0;padding:15px 20px}.top a{color:#2563eb;text-decoration:none;font-weight:800}.wrap{max-width:1100px;margin:auto;padding:24px 18px}.hero{background:linear-gradient(110deg,#eef2ff,#dbeafe);padding:24px;border:1px solid #dbe3ef;border-radius:14px}.hero h1{margin:0 0 8px}.hero p{margin:0;color:#475569;line-height:1.6}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:22px}.card{background:#fff;border:1px solid #dbe3ef;border-radius:12px;padding:18px}.tag{display:inline-block;background:#ecfdf5;color:#047857;padding:5px 8px;border-radius:6px;font-size:11px;font-weight:900}.card h2{font-size:18px;line-height:1.4}.meta{color:#64748b;font-size:13px;line-height:1.6}.start{display:block;background:#2563eb;color:white;text-align:center;padding:11px;border-radius:8px;text-decoration:none;font-weight:800;margin-top:14px}.note{background:#fff7ed;border:1px solid #fed7aa;border-radius:9px;padding:12px;color:#9a3412;margin-top:18px;font-size:13px}.empty{background:white;padding:18px;border-radius:10px;color:#64748b;margin-top:18px}
+</style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script></head>
+<body><header class="top"><a href="index.html">← ExamBook Pro Home</a></header>
+<main class="wrap"><section class="hero"><h1>📚 Bihar Board Class 10 Science — PYQ Sets</h1><p>2027 बोर्ड परीक्षा की तैयारी के लिए वास्तविक पिछले वर्षों के प्रश्नपत्र। हर प्रश्न के साथ हिंदी + English, चार विकल्प, सही उत्तर और दोनों भाषाओं में explanation दिया जाएगा। वास्तविक PYQ और practice questions अलग रखे जाएंगे।</p></section>
+<div id="sets" class="grid"><div class="empty">PYQ sets लोड हो रहे हैं…</div></div>
+<div class="note">नोट: 2027 का वास्तविक प्रश्नपत्र परीक्षा के बाद ही PYQ होगा। अभी 2025, 2024, 2023 और उपलब्ध पुराने वास्तविक प्रश्नपत्रों से तैयारी सेट बनाए जा रहे हैं। पुराने chapter-wise practice tests अलग रहेंगे।</div></main>
+<script>
+const sb=supabase.createClient("https://abgigsjhdvsqehgdhbym.supabase.co","sb_publishable_GGcJmjwLXRrYsX8-sYph_g_Gt-0riU_");
+function esc(v){return String(v??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));}
+async function load(){
+ const root=document.getElementById("sets");
+ const {data,error}=await sb.from("tests").select("id,title,exam,description,duration_minutes").ilike("exam","%PYQ%").order("id",{ascending:false});
+ if(error){root.innerHTML='<div class="empty">PYQ sets अभी load नहीं हो पाए। कृपया refresh करें।</div>';return;}
+ const rows=await Promise.all((data||[]).map(async t=>{const r=await sb.from("questions").select("id",{count:"exact",head:true}).eq("test_id",t.id);return {...t,count:r.count||0};}));
+ const active=rows.filter(t=>t.count>0);
+ root.innerHTML=active.length?active.map(t=>'<article class="card"><span class="tag">REAL PYQ • '+esc(t.exam.match(/20\d\d/)?.[0]||"YEAR")+'</span><h2>'+esc(t.title)+'</h2><div class="meta">'+t.count+' Questions • '+(t.duration_minutes||30)+' Minutes<br>'+esc(t.description||"")+'</div><a class="start" href="verified-test.html?test='+t.id+'">Start PYQ Set →</a></article>').join(""):'<div class="empty">अभी पहला PYQ set तैयार किया जा रहा है। जल्द ही यहाँ उपलब्ध होगा।</div>';
+}
+load();
+</script></body></html>

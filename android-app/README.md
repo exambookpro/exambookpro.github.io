@@ -20,7 +20,7 @@ Android WebView app shell for the existing ExamBook Pro online platform.
 5. Open the completed run and download the **exambook-pro-debug-apk** artifact.
 6. Extract the ZIP and install `app-debug.apk` on the Android phone. If Android asks, allow installation from the browser or file manager used.
 
-The workflow uses JDK 17, Gradle 8.9 and Android SDK platform 35. It runs `gradle assembleDebug` and uploads the APK artifact for 14 days.
+The workflow uses JDK 17, Gradle 8.9 and Android SDK platform 35. It also configures Maven mirrors and installs the Android SDK explicitly before compilation. It runs `gradle assembleDebug` and uploads the APK artifact for 14 days.
 
 ## Build locally
 

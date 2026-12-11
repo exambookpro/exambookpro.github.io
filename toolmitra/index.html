@@ -62,7 +62,7 @@ footer{background:#10172a;color:#c6cbe0;padding:28px 0;font-size:13px}.foot{disp
 <footer><div class="wrap foot"><span>© <span id="year"></span> ToolMitra. All rights reserved.</span><span><a href="about.html">About</a> · <a href="privacy.html">Privacy Policy</a> · <a href="contact.html">Contact</a></span></div></footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
 <script>
-const $=id=>document.getElementById(id);$('year').textContent=new Date().getFullYear();
+const $=id=>document.getElementById(id);$('year').textContent=new Date().getFullYear();$('count').textContent=document.querySelectorAll('.tool').length+' tools';
 function filterTools(){let q=$('search').value.toLowerCase().trim(),n=0;document.querySelectorAll('.tool').forEach(t=>{let ok=t.dataset.name.includes(q)||t.innerText.toLowerCase().includes(q);t.style.display=ok?'':'none';if(ok)n++});$('count').textContent=n+' tools'}
 $('search').addEventListener('input',filterTools);
 const panel=$('panel'),controls=$('controls'),actions=$('actions'),out=$('output');

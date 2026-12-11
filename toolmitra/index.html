@@ -76,7 +76,7 @@ function show(name,desc,html,run,extra){panel.classList.add('active');$('ptitle'
 function result(v){out.textContent=v}
 document.querySelectorAll('.tool').forEach(t=>{const activate=()=>openTool(t.querySelector('h3').textContent);t.addEventListener('click',activate);t.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();activate()}})});
 function openFromHash(){let slug=decodeURIComponent(location.hash.slice(1));if(!slug)return;let entry=Object.entries(toolSlugs).find(([,s])=>s===slug);if(entry)openTool(entry[0])}
-window.addEventListener('hashchange',openFromHash);
+window.addEventListener('hashchange',openFromHash);if(location.hash)openFromHash();
 function openTool(n){
 switch(n){
 case 'Word Counter':show(n,'Counts words, characters and estimated reading time.',area('txt','Your text'),()=>{let s=$('txt').value,w=s.trim()?s.trim().split(/\s+/).length:0;result('Words: '+w+'\nCharacters: '+s.length+'\nCharacters (no spaces): '+s.replace(/\s/g,'').length+'\nReading time: '+Math.max(1,Math.ceil(w/200))+' min')});break;

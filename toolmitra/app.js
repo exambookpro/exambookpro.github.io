@@ -9,7 +9,7 @@ function btn(label,fn){let b=document.createElement('button');b.className='prima
 function secondary(label,fn){let b=document.createElement('button');b.className='secondary';b.textContent=label;b.onclick=fn;actions.appendChild(b)}
 function show(name,desc,html,run,extra){panel.classList.add('active');$('ptitle').textContent=name;$('pdesc').textContent=desc;controls.innerHTML=html;actions.innerHTML='';out.textContent='Your result will appear here.';btn('Run tool',run);if(extra)extra();panel.scrollIntoView({behavior:'smooth',block:'start'})}
 function result(v){out.textContent=v}
-document.getElementById('grid').addEventListener('click',e=>{const t=e.target.closest('.tool');if(t)openTool(t.querySelector('h3').textContent)});document.getElementById('grid').addEventListener('keydown',e=>{const t=e.target.closest('.tool');if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openTool(t.querySelector('h3').textContent)}});
+document.getElementById('grid').addEventListener('click',e=>{const t=e.target.closest('.tool');if(t)location.href='./'+(toolSlugs[t.querySelector('h3').textContent]||'')+'.html'});document.getElementById('grid').addEventListener('keydown',e=>{const t=e.target.closest('.tool');if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();location.href='./'+(toolSlugs[t.querySelector('h3').textContent]||'')+'.html'}});
 function openFromHash(){let slug=decodeURIComponent(location.hash.slice(1));if(!slug)return;let entry=Object.entries(toolSlugs).find(([,s])=>s===slug);if(entry)openTool(entry[0])}
 window.addEventListener('hashchange',openFromHash);if(location.hash)openFromHash();
 
@@ -98,3 +98,5 @@ case 'Character Frequency':show(n,'Count the occurrence of every character.',are
 case 'Unit Converter':show(n,'Convert length or weight units.',field('val','Value','number','Enter a number')+'<select class="field" id="unit"><option value="m-ft">Meters to feet</option><option value="ft-m">Feet to meters</option><option value="km-mi">Kilometers to miles</option><option value="mi-km">Miles to kilometers</option><option value="kg-lb">Kilograms to pounds</option><option value="lb-kg">Pounds to kilograms</option><option value="cm-in">Centimeters to inches</option><option value="in-cm">Inches to centimeters</option></select>',()=>{let v=Number($('val').value),u=$('unit').value,f={'m-ft':3.28084,'ft-m':1/3.28084,'km-mi':.621371,'mi-km':1.60934,'kg-lb':2.20462,'lb-kg':1/2.20462,'cm-in':1/2.54,'in-cm':2.54};result(Number.isFinite(v)?(v*f[u]).toFixed(6):'Enter a valid number.')});break;
 }
 }
+
+if(document.body.dataset.toolName)openTool(document.body.dataset.toolName);

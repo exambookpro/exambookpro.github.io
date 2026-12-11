@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /toolmitra/
+Sitemap: https://exambookpro.github.io/toolmitra/sitemap.xml

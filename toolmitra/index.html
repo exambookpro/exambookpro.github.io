@@ -20,9 +20,9 @@ footer{background:#10172a;color:#c6cbe0;padding:28px 0;font-size:13px}.foot{disp
 <header><div class="wrap nav"><a class="logo" href="#">Tool<span>Mitra</span></a><small>Free tools. Simple solutions.</small></div></header>
 <section class="hero"><div class="wrap"><h1>Everyday tasks, made <span style="color:#b9adff">easier.</span></h1><p>Free, fast and easy-to-use online tools for text, images, calculations and developers. No account required.</p><div class="search"><input id="search" placeholder="Search a tool… (e.g. word counter)" aria-label="Search tools"><button onclick="filterTools()">Search</button></div></div></section>
 <main class="wrap">
-<div class="section-head"><div><h2>Popular tools</h2><div class="muted">Choose a tool and get started instantly.</div></div><span class="muted" id="count">10 tools</span></div>
+<div class="section-head"><div><h2>Popular tools</h2><div class="muted">Choose a tool and get started instantly.</div></div><span class="muted" id="count">33 tools</span></div>
 <div class="grid" id="grid">
-<div class="tool" data-name="word counter text"><div class="ico">📝</div><h3>Word Counter</h3><p>Count words, characters and reading time.</p></div>
+<div role="button" tabindex="0" class="tool" data-name="word counter text"><div class="ico">📝</div><h3>Word Counter</h3><p>Count words, characters and reading time.</p></div>
 <div class="tool" data-name="case converter text"><div class="ico">🔠</div><h3>Case Converter</h3><p>Switch text to upper, lower or title case.</p></div>
 <div class="tool" data-name="percentage calculator math"><div class="ico">％</div><h3>Percentage Calculator</h3><p>Calculate percentages in seconds.</p></div>
 <div class="tool" data-name="age calculator date"><div class="ico">🎂</div><h3>Age Calculator</h3><p>Find age from date of birth.</p></div>
@@ -74,7 +74,9 @@ function btn(label,fn){let b=document.createElement('button');b.className='prima
 function secondary(label,fn){let b=document.createElement('button');b.className='secondary';b.textContent=label;b.onclick=fn;actions.appendChild(b)}
 function show(name,desc,html,run,extra){panel.classList.add('active');$('ptitle').textContent=name;$('pdesc').textContent=desc;controls.innerHTML=html;actions.innerHTML='';out.textContent='Your result will appear here.';btn('Run tool',run);if(extra)extra();panel.scrollIntoView({behavior:'smooth',block:'start'})}
 function result(v){out.textContent=v}
-document.querySelectorAll('.tool').forEach(t=>t.addEventListener('click',()=>openTool(t.querySelector('h3').textContent)));
+document.querySelectorAll('.tool').forEach(t=>{const activate=()=>openTool(t.querySelector('h3').textContent);t.addEventListener('click',activate);t.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();activate()}})});
+function openFromHash(){let slug=decodeURIComponent(location.hash.slice(1));if(!slug)return;let entry=Object.entries(toolSlugs).find(([,s])=>s===slug);if(entry)openTool(entry[0])}
+window.addEventListener('hashchange',openFromHash);
 function openTool(n){
 switch(n){
 case 'Word Counter':show(n,'Counts words, characters and estimated reading time.',area('txt','Your text'),()=>{let s=$('txt').value,w=s.trim()?s.trim().split(/\s+/).length:0;result('Words: '+w+'\nCharacters: '+s.length+'\nCharacters (no spaces): '+s.replace(/\s/g,'').length+'\nReading time: '+Math.max(1,Math.ceil(w/200))+' min')});break;

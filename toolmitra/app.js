@@ -1,3 +1,17 @@
+// ToolMitra Google Analytics 4
+(function(){
+  if (window.__toolMitraGA) return;
+  window.__toolMitraGA = true;
+  var id = 'G-KLXR2HMEWG';
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = window.gtag || function(){dataLayer.push(arguments);};
+  gtag('js', new Date());
+  gtag('config', id);
+  var s = document.createElement('script');
+  s.async = true;
+  s.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
+  document.head.appendChild(s);
+})();
 const $=id=>document.getElementById(id);$('year').textContent=new Date().getFullYear();$('count').textContent=document.querySelectorAll('.tool').length+' tools';
 const toolSlugs={"Word Counter":"word-counter","Case Converter":"case-converter","Percentage Calculator":"percentage-calculator","Age Calculator":"age-calculator","JSON Formatter":"json-formatter","Base64 Encoder":"base64-encoder","URL Encoder":"url-encoder","Password Generator":"password-generator","Image Compressor":"image-compressor","BMI Calculator":"bmi-calculator","Loan EMI Calculator":"loan-emi-calculator","Discount Calculator":"discount-calculator","GST Calculator":"gst-calculator","Tip Calculator":"tip-calculator","Average Calculator":"average-calculator","Date Difference":"date-difference","Remove Duplicate Lines":"remove-duplicate-lines","Reverse Text":"reverse-text","Sort Lines":"sort-lines","URL Slug Generator":"url-slug-generator","Color Converter":"color-converter","Binary Converter":"binary-converter","Roman Numeral Converter":"roman-numeral-converter","Random Number Generator":"random-number-generator","QR Code Generator":"qr-code-generator","PDF Merger":"pdf-merger","PDF to JPG / PNG":"pdf-to-jpg-png","Images to PDF":"images-to-pdf","Convert to PDF":"convert-to-pdf","Extract & Split PDF":"extract-split-pdf","Rotate PDF Pages":"rotate-pdf-pages","Compress PDF":"compress-pdf","PDF to Word / Excel / PowerPoint":"pdf-to-word-excel-powerpoint","Make Scanned PDF Searchable (OCR)":"make-scanned-pdf-searchable-ocr-","Unlock PDF":"unlock-pdf","Protect PDF":"protect-pdf","Create Header / Footer":"create-header-footer","Bookmarks & Page View":"bookmarks-page-view","Multiple Pages per Sheet":"multiple-pages-per-sheet","Create Booklet":"create-booklet","Split Multi-page Layout":"split-multi-page-layout","Change PDF Page Layout":"change-pdf-page-layout","Optimize Scans & Images":"optimize-scans-images","Image Resizer":"image-resizer","Image Format Converter":"image-format-converter","Text to Speech":"text-to-speech","Text Cleaner":"text-cleaner","HTML Entity Encoder":"html-entity-encoder","Character Frequency":"character-frequency","Unit Converter":"unit-converter"};document.querySelectorAll('.tool').forEach(t=>{let h=t.querySelector('h3');if(h&&toolSlugs[h.textContent])t.id=toolSlugs[h.textContent]});
 function filterTools(){let q=$('search').value.toLocaleLowerCase().trim(),n=0;document.querySelectorAll('.tool').forEach(t=>{let hay=(t.dataset.name+' '+t.innerText).toLocaleLowerCase();let ok=!q||hay.includes(q);t.hidden=!ok;if(ok)n++});$('count').textContent=n+' '+(n===1?'tool':'tools');$('empty-search').hidden=n!==0;}
